@@ -24,7 +24,26 @@ class Program
             }
 
             Console.Write("Pilih Posisi (1=Manajer, 2=Staf Senior, 3=Staf Junior, lainnya=Non-Struktural): ");
-            int posisi = int.Parse(Console.ReadLine());
+
+            int posisi = 0;
+            string posStr = Console.ReadLine();
+
+            if (posStr.ToUpper() == "EXIT")
+            {
+                Console.WriteLine("\nProgram selesai.");
+                Console.WriteLine($"Total Bonus Global: Rp {totalBonusGlobal:N0}");
+                break;
+            }
+
+
+            if (posStr == "lainnya")
+            {
+                posisi = 4;
+            }
+            else
+            {
+                posisi = int.Parse(posStr);
+            }
 
             double tunjanganDasar;
 
@@ -45,7 +64,17 @@ class Program
             }
 
             Console.Write("Masukkan total jam lembur bulan ini: ");
-            double jamLembur = double.Parse(Console.ReadLine());
+
+            string jamStr = Console.ReadLine();
+
+            if (jamStr.ToUpper() == "EXIT")
+            {
+                Console.WriteLine("\nProgram selesai.");
+                Console.WriteLine($"Total Bonus Global: Rp {totalBonusGlobal:N0}");
+                break;
+            }
+
+            double jamLembur = double.Parse(jamStr);
 
             double bonusTambahan = 0;
 
